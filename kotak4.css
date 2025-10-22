@@ -1,0 +1,133 @@
+
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: #f0f2f5;
+  color: #222;
+  line-height: 1.45;
+  padding: 20px;
+}
+
+/* Container mirip kotak besar di gambar */
+.page {
+  max-width: 1000px;
+  margin: 0 auto;
+  border: 4px solid #333;
+  background: #fff;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 0;
+  overflow: hidden;
+}
+
+/* Header */
+header {
+  background: linear-gradient(135deg,#f7c6c6,#ffd6a5);
+  text-align: center;
+  padding: 32px 16px;
+  border-bottom: 3px solid #c2c2c2;
+}
+header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+/* Nav: logo (kiri) dan menu (kanan) menggunakan flexbox */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  background: linear-gradient(135deg,#d6f5d6,#cfe8ff);
+  border-bottom: 3px solid #c2c2c2;
+}
+nav .logo img {
+  display: block;
+  height: 40px;
+}
+
+/* Menu list (horizontal) */
+nav .menu {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 16px;
+}
+nav .menu li a {
+  text-decoration: none;
+  color: #173f5f;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+nav .menu li a:hover {
+  background: rgba(23,63,95,0.08);
+}
+
+/* Section (wrapper) menggunakan grid: article (lebar lebih besar) + aside */
+.main-section {
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 18px;
+  background: linear-gradient(180deg,#fff,#f9fbff);
+  border-bottom: 3px solid #c2c2c2;
+}
+
+/* Article and aside each have inner bordered box to mimic image */
+article, aside {
+  padding: 18px;
+  background: #fff;
+  border: 6px solid #e6e6e6; /* inner framed box look */
+  min-height: 220px;
+  display: block;
+}
+
+/* Slightly different backgrounds */
+article {
+  background-image: linear-gradient(180deg, #ffffff, hsl(331, 100%, 95%));
+}
+aside {
+  background-image: linear-gradient(180deg, #ffffff, #eef9ff);
+}
+
+/* Footer */
+footer {
+  background: linear-gradient(135deg,#e6e6ff,#f0e6ff);
+  text-align: center;
+  padding: 20px 12px;
+}
+
+/* Responsive: stack nav elements and section columns on small screens */
+@media (max-width: 800px) {
+  .page { padding: 0; }
+  nav { flex-direction: column; gap: 12px; align-items: stretch; }
+  nav .menu { justify-content: center; flex-wrap: wrap; }
+  .main-section {
+    grid-template-columns: 1fr; /* stack article then aside */
+  }
+  article, aside { min-height: 160px; }
+}
+
+/* Small helpers */
+h2, h3 { margin-top: 0; }
+.menu a:focus, .menu a:hover { outline: none; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+form input[type="text"], form textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #cfcfcf;
+  border-radius: 4px;
+}
+button {
+  padding: 8px 14px;
+  border: none;
+  background: #2b6cb0;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+button:hover { background: #1f4f86; }
